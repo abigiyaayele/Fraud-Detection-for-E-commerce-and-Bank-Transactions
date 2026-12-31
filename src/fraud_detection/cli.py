@@ -1,4 +1,4 @@
-"""Command line: download the data and train the models."""
+"""Command line: download the data, train the models and serve the API."""
 
 import argparse
 import logging
@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def train() -> None:
-    # Imported here so that `download` does not load the plotting libraries.
+    # Imported here so that `serve` and `download` do not load the plotting libraries.
     from fraud_detection import report, training
 
     settings = config.load_settings()
@@ -33,14 +33,21 @@ def main(arguments: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("download", help="fetch and check the public datasets")
     commands.add_parser("train", help="compare models, write the report and save the models")
+    serve = commands.add_parser("serve", help="start the scoring API")
+    serve.add_argument("--host", default="127.0.0.1")
+    serve.add_argument("--port", type=int, default=8000)
     options = parser.parse_args(arguments)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     logging.getLogger("matplotlib").setLevel(logging.WARNING)
     try:
         if options.command == "download":
             data.download(config.DATA_DIR)
-        else:
+        elif options.command == "train":
             train()
+        else:
+            import uvicorn
+
+            uvicorn.run("fraud_detection.api:app", host=options.host, port=options.port)
     except data.DataError as error:
         logger.error("%s", error)
         return 1

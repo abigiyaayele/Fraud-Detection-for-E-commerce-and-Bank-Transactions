@@ -1,4 +1,4 @@
-.PHONY: setup data train lint test pipeline
+.PHONY: setup data train serve lint test pipeline
 
 setup:
 	uv sync --frozen
@@ -10,6 +10,9 @@ train:
 	uv run --frozen fraud-detection train
 
 pipeline: data train
+
+serve:
+	uv run --frozen fraud-detection serve
 
 lint:
 	uv run --frozen ruff check .

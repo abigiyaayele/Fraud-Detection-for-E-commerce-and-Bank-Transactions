@@ -1,0 +1,8 @@
+.git
+.venv
+archive
+data
+models
+reports
+tests
+**/__pycache__

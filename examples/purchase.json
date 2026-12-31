@@ -1,0 +1,10 @@
+{
+  "transaction_id": "order-1001",
+  "signup_time": "2016-01-04T09:12:00",
+  "purchase_time": "2016-01-20T18:30:00",
+  "purchase_value": 48,
+  "device_id": "QVPSPJUOCKZAR",
+  "source": "SEO",
+  "browser": "Chrome",
+  "ip_address": "43.172.249.140"
+}
