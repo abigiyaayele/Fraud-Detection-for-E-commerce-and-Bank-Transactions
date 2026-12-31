@@ -98,7 +98,7 @@
       {
         "test": "Random rows (first version)",
         "precision": 1.0,
-        "recall": 0.5338129496402878,
+        "recall": 0.53381295,
         "alerts": 1484,
         "alerts_explained_by_signup_rule": 1484
       },
@@ -113,14 +113,14 @@
     "models": [
       {
         "model": "Logistic regression",
-        "average_precision": 0.12342396719991872,
-        "roc_auc": 0.6163209160683109,
+        "average_precision": 0.12342397,
+        "roc_auc": 0.61632092,
         "settings": {}
       },
       {
         "model": "LightGBM (weighted)",
-        "average_precision": 0.12325206022523585,
-        "roc_auc": 0.6172729921524257,
+        "average_precision": 0.12325206,
+        "roc_auc": 0.61727299,
         "settings": {
           "model__reg_lambda": 0,
           "model__num_leaves": 7,
@@ -131,8 +131,8 @@
       },
       {
         "model": "LightGBM",
-        "average_precision": 0.12255145513914369,
-        "roc_auc": 0.6201647346995866,
+        "average_precision": 0.12255146,
+        "roc_auc": 0.62016473,
         "settings": {
           "model__reg_lambda": 0,
           "model__num_leaves": 7,
@@ -143,55 +143,55 @@
       },
       {
         "model": "Random forest",
-        "average_precision": 0.12123167891688727,
-        "roc_auc": 0.6025349794820022,
+        "average_precision": 0.12123168,
+        "roc_auc": 0.60253498,
         "settings": {}
       },
       {
         "model": "Logistic regression (weighted)",
-        "average_precision": 0.12065221218112826,
-        "roc_auc": 0.6172031117395482,
+        "average_precision": 0.12065221,
+        "roc_auc": 0.61720311,
         "settings": {}
       },
       {
         "model": "Random forest (weighted)",
-        "average_precision": 0.11906054165501806,
-        "roc_auc": 0.6036475469211537,
+        "average_precision": 0.11906054,
+        "roc_auc": 0.60364755,
         "settings": {}
       }
     ],
     "feature_groups": [
       {
         "features": "Purchase details only",
-        "average_precision": 0.0507418631699815,
-        "roc_auc": 0.5247515234642669
+        "average_precision": 0.050741863,
+        "roc_auc": 0.52475152
       },
       {
         "features": "+ device and IP history (used)",
-        "average_precision": 0.12342396719991872,
-        "roc_auc": 0.6163209160683109
+        "average_precision": 0.12342397,
+        "roc_auc": 0.61632092
       },
       {
         "features": "+ country from IP address",
-        "average_precision": 0.12024621868609545,
-        "roc_auc": 0.6157489815117887
+        "average_precision": 0.12024622,
+        "roc_auc": 0.61574898
       },
       {
         "features": "+ age and sex",
-        "average_precision": 0.12289362495880822,
-        "roc_auc": 0.6125019059734141
+        "average_precision": 0.12289362,
+        "roc_auc": 0.61250191
       }
     ],
     "device_seen_before": {
-      "validation_average_precision": 0.09126080198562103,
-      "test_average_precision": 0.10871864761208419,
+      "validation_average_precision": 0.091260802,
+      "test_average_precision": 0.10871865,
       "test_alerts": {
         "payments": 29484,
         "fraud": 1356,
         "alerts": 2000,
         "caught": 461,
         "precision": 0.2305,
-        "recall": 0.33997050147492625,
+        "recall": 0.3399705,
         "loss_without_checks": 70501.0,
         "total_cost": 56562.0,
         "saving": 13939.0
@@ -200,24 +200,24 @@
     "chosen": "Logistic regression",
     "test": {
       "scores": {
-        "average_precision": 0.14509745780002553,
-        "roc_auc": 0.6429357859645414,
+        "average_precision": 0.14509746,
+        "roc_auc": 0.64293579,
         "average_precision_95": [
-          0.13041071628179338,
-          0.1646509471885823
+          0.13041072,
+          0.16465095
         ],
-        "fraud_rate": 0.04599104599104599,
-        "brier": 0.04136080657517827,
-        "brier_constant": 0.043875869679695485,
-        "predicted_fraud_rate": 0.04812608651055585
+        "fraud_rate": 0.045991046,
+        "brier": 0.041360807,
+        "brier_constant": 0.04387587,
+        "predicted_fraud_rate": 0.048126087
       },
       "alerts": {
         "payments": 29484,
         "fraud": 1356,
         "alerts": 1973,
         "caught": 453,
-        "precision": 0.22959959452610237,
-        "recall": 0.334070796460177,
+        "precision": 0.22959959,
+        "recall": 0.3340708,
         "loss_without_checks": 70501.0,
         "total_cost": 56754.0,
         "saving": 13747.0
@@ -229,8 +229,8 @@
           "fraud": 1356,
           "alerts": 27213,
           "caught": 1276,
-          "precision": 0.04688935435269908,
-          "recall": 0.9410029498525073,
+          "precision": 0.046889354,
+          "recall": 0.94100295,
           "loss_without_checks": 70501.0,
           "total_cost": 29383.0,
           "saving": 41118.0,
@@ -242,8 +242,8 @@
           "fraud": 1356,
           "alerts": 12391,
           "caught": 799,
-          "precision": 0.06448228552982004,
-          "recall": 0.5892330383480826,
+          "precision": 0.064482286,
+          "recall": 0.58923304,
           "loss_without_checks": 70501.0,
           "total_cost": 47582.0,
           "saving": 22919.0,
@@ -255,8 +255,8 @@
           "fraud": 1356,
           "alerts": 1973,
           "caught": 453,
-          "precision": 0.22959959452610237,
-          "recall": 0.334070796460177,
+          "precision": 0.22959959,
+          "recall": 0.3340708,
           "loss_without_checks": 70501.0,
           "total_cost": 56754.0,
           "saving": 13747.0,
@@ -268,8 +268,8 @@
           "fraud": 1356,
           "alerts": 1137,
           "caught": 267,
-          "precision": 0.23482849604221637,
-          "recall": 0.19690265486725664,
+          "precision": 0.2348285,
+          "recall": 0.19690265,
           "loss_without_checks": 70501.0,
           "total_cost": 65042.0,
           "saving": 5459.0,
@@ -281,8 +281,8 @@
           "fraud": 1356,
           "alerts": 93,
           "caught": 24,
-          "precision": 0.25806451612903225,
-          "recall": 0.017699115044247787,
+          "precision": 0.25806452,
+          "recall": 0.017699115,
           "loss_without_checks": 70501.0,
           "total_cost": 70182.0,
           "saving": 319.0,
@@ -292,83 +292,83 @@
       "calibration": [
         {
           "payments": 5897,
-          "predicted": 0.03206659089363737,
-          "actual": 0.03221977276581312
+          "predicted": 0.032066591,
+          "actual": 0.032219773
         },
         {
           "payments": 5897,
-          "predicted": 0.03362868491602313,
-          "actual": 0.03340681702560624
+          "predicted": 0.033628685,
+          "actual": 0.033406817
         },
         {
           "payments": 5897,
-          "predicted": 0.03481449647877279,
-          "actual": 0.03103272850602001
+          "predicted": 0.034814496,
+          "actual": 0.031032729
         },
         {
           "payments": 5897,
-          "predicted": 0.03763126001718672,
-          "actual": 0.034085128031202304
+          "predicted": 0.03763126,
+          "actual": 0.034085128
         },
         {
           "payments": 5896,
-          "predicted": 0.10249862061923123,
-          "actual": 0.09921981004070557
+          "predicted": 0.10249862,
+          "actual": 0.09921981
         }
       ],
       "importance": {
-        "device_seen_before": 0.19250002351477372,
-        "source_SEO": 0.0494344656078127,
-        "source_Direct": 0.04653921066424674,
-        "source_Ads": 0.030228917544000096,
-        "purchase_weekday": 0.026410325035027136,
-        "device_earlier_purchases": 0.016378068878613802,
-        "ip_earlier_purchases": 0.010830404091981573,
-        "browser_Safari": 0.009461464748396218,
-        "browser_FireFox": 0.008019674820644746,
-        "browser_IE": 0.007952200767774685
+        "device_seen_before": 0.19250002,
+        "source_SEO": 0.049434466,
+        "source_Direct": 0.046539211,
+        "source_Ads": 0.030228918,
+        "purchase_weekday": 0.026410325,
+        "device_earlier_purchases": 0.016378069,
+        "ip_earlier_purchases": 0.010830404,
+        "browser_Safari": 0.0094614647,
+        "browser_FireFox": 0.0080196748,
+        "browser_IE": 0.0079522008
       }
     },
     "groups": [
       {
         "group": "F",
         "payments": 12302,
-        "fraud_rate": 0.04625264184685417,
-        "alert_rate": 0.06917574378149895,
-        "genuine_customers_flagged": 0.056422057444813774,
-        "fraud_caught": 0.3321616871704745
+        "fraud_rate": 0.046252642,
+        "alert_rate": 0.069175744,
+        "genuine_customers_flagged": 0.056422057,
+        "fraud_caught": 0.33216169
       },
       {
         "group": "M",
         "payments": 17182,
-        "fraud_rate": 0.04580374810848562,
-        "alert_rate": 0.06530089628681178,
-        "genuine_customers_flagged": 0.05233302836230558,
-        "fraud_caught": 0.3354510800508259
+        "fraud_rate": 0.045803748,
+        "alert_rate": 0.065300896,
+        "genuine_customers_flagged": 0.052333028,
+        "fraud_caught": 0.33545108
       },
       {
         "group": "18-29",
         "payments": 10933,
-        "fraud_rate": 0.046739229854568735,
-        "alert_rate": 0.06466660568919784,
-        "genuine_customers_flagged": 0.05267702936096719,
-        "fraud_caught": 0.30919765166340507
+        "fraud_rate": 0.04673923,
+        "alert_rate": 0.064666606,
+        "genuine_customers_flagged": 0.052677029,
+        "fraud_caught": 0.30919765
       },
       {
         "group": "30-44",
         "payments": 15485,
-        "fraud_rate": 0.04636745237326445,
-        "alert_rate": 0.06761381982563772,
-        "genuine_customers_flagged": 0.05370081939459606,
-        "fraud_caught": 0.35376044568245124
+        "fraud_rate": 0.046367452,
+        "alert_rate": 0.06761382,
+        "genuine_customers_flagged": 0.053700819,
+        "fraud_caught": 0.35376045
       },
       {
         "group": "45+",
         "payments": 3066,
-        "fraud_rate": 0.04142204827136334,
-        "alert_rate": 0.07142857142857142,
-        "genuine_customers_flagged": 0.06056481796529432,
-        "fraud_caught": 0.3228346456692913
+        "fraud_rate": 0.041422048,
+        "alert_rate": 0.071428571,
+        "genuine_customers_flagged": 0.060564818,
+        "fraud_caught": 0.32283465
       }
     ],
     "periods": [
@@ -399,8 +399,8 @@
     "models": [
       {
         "model": "LightGBM (weighted)",
-        "average_precision": 0.7798811785803366,
-        "roc_auc": 0.9530727750791034,
+        "average_precision": 0.77988118,
+        "roc_auc": 0.95307278,
         "settings": {
           "model__reg_lambda": 0,
           "model__num_leaves": 31,
@@ -411,26 +411,26 @@
       },
       {
         "model": "Random forest (weighted)",
-        "average_precision": 0.7593034859740995,
-        "roc_auc": 0.970372763690202,
+        "average_precision": 0.75930349,
+        "roc_auc": 0.97037276,
         "settings": {}
       },
       {
         "model": "Random forest",
-        "average_precision": 0.7529498586980334,
-        "roc_auc": 0.9591639803714762,
+        "average_precision": 0.75294986,
+        "roc_auc": 0.95916398,
         "settings": {}
       },
       {
         "model": "Logistic regression (weighted)",
-        "average_precision": 0.7518523780475617,
-        "roc_auc": 0.9691336017152675,
+        "average_precision": 0.75185238,
+        "roc_auc": 0.9691336,
         "settings": {}
       },
       {
         "model": "LightGBM",
-        "average_precision": 0.7476626538935226,
-        "roc_auc": 0.9110081158300775,
+        "average_precision": 0.74766265,
+        "roc_auc": 0.91100812,
         "settings": {
           "model__reg_lambda": 0,
           "model__num_leaves": 31,
@@ -441,32 +441,32 @@
       },
       {
         "model": "Logistic regression",
-        "average_precision": 0.6326439365141591,
-        "roc_auc": 0.9696655995761349,
+        "average_precision": 0.63264394,
+        "roc_auc": 0.9696656,
         "settings": {}
       }
     ],
     "chosen": "LightGBM (weighted)",
     "test": {
       "scores": {
-        "average_precision": 0.7967709099757245,
-        "roc_auc": 0.9398671063073237,
+        "average_precision": 0.79677091,
+        "roc_auc": 0.93986711,
         "average_precision_95": [
-          0.7040049555489344,
-          0.8790671655691252
+          0.70400496,
+          0.87906717
         ],
-        "fraud_rate": 0.0013040566735981391,
-        "brier": 0.0004276237441660245,
-        "brier_constant": 0.0013023561097901834,
-        "predicted_fraud_rate": 0.0012528692347946566
+        "fraud_rate": 0.0013040567,
+        "brier": 0.00042762374,
+        "brier_constant": 0.0013023561,
+        "predicted_fraud_rate": 0.0012528692
       },
       "alerts": {
         "payments": 56746,
         "fraud": 74,
         "alerts": 83,
         "caught": 56,
-        "precision": 0.6746987951807228,
-        "recall": 0.7567567567567568,
+        "precision": 0.6746988,
+        "recall": 0.75675676,
         "loss_without_checks": 8837.67,
         "total_cost": 3090.91,
         "saving": 5746.76
@@ -478,8 +478,8 @@
           "fraud": 74,
           "alerts": 176,
           "caught": 58,
-          "precision": 0.32954545454545453,
-          "recall": 0.7837837837837838,
+          "precision": 0.32954545,
+          "recall": 0.78378378,
           "loss_without_checks": 8837.67,
           "total_cost": 2182.71,
           "saving": 6654.96,
@@ -491,8 +491,8 @@
           "fraud": 74,
           "alerts": 115,
           "caught": 58,
-          "precision": 0.5043478260869565,
-          "recall": 0.7837837837837838,
+          "precision": 0.50434783,
+          "recall": 0.78378378,
           "loss_without_checks": 8837.67,
           "total_cost": 2236.71,
           "saving": 6600.96,
@@ -504,8 +504,8 @@
           "fraud": 74,
           "alerts": 83,
           "caught": 56,
-          "precision": 0.6746987951807228,
-          "recall": 0.7567567567567568,
+          "precision": 0.6746988,
+          "recall": 0.75675676,
           "loss_without_checks": 8837.67,
           "total_cost": 3090.91,
           "saving": 5746.76,
@@ -517,8 +517,8 @@
           "fraud": 74,
           "alerts": 69,
           "caught": 53,
-          "precision": 0.7681159420289855,
-          "recall": 0.7162162162162162,
+          "precision": 0.76811594,
+          "recall": 0.71621622,
           "loss_without_checks": 8837.67,
           "total_cost": 3649.93,
           "saving": 5187.74,
@@ -530,52 +530,52 @@
           "fraud": 74,
           "alerts": 27,
           "caught": 22,
-          "precision": 0.8148148148148148,
-          "recall": 0.2972972972972973,
+          "precision": 0.81481481,
+          "recall": 0.2972973,
           "loss_without_checks": 8837.67,
-          "total_cost": 4008.2499999999995,
+          "total_cost": 4008.25,
           "saving": 4829.42,
-          "saving_if_all_reviewed": -1126082.33
+          "saving_if_all_reviewed": -1126082.3
         }
       ],
       "calibration": [
         {
           "payments": 11350,
-          "predicted": 0.00017572971390350067,
+          "predicted": 0.00017572971,
           "actual": 0.0
         },
         {
           "payments": 11349,
-          "predicted": 0.00017572971390350067,
-          "actual": 0.0001762269803506917
+          "predicted": 0.00017572971,
+          "actual": 0.00017622698
         },
         {
           "payments": 11349,
-          "predicted": 0.00017572971390350067,
-          "actual": 0.0002643404705260375
+          "predicted": 0.00017572971,
+          "actual": 0.00026434047
         },
         {
           "payments": 11349,
-          "predicted": 0.00017572971390350067,
-          "actual": 0.0001762269803506917
+          "predicted": 0.00017572971,
+          "actual": 0.00017622698
         },
         {
           "payments": 11349,
-          "predicted": 0.0055615222288818746,
-          "actual": 0.0059036038417481715
+          "predicted": 0.0055615222,
+          "actual": 0.0059036038
         }
       ],
       "importance": {
-        "V4": 0.5369109649272755,
-        "V14": 0.4787861622049211,
-        "V8": 0.37715290932125844,
-        "V11": 0.2915301741729537,
-        "V22": 0.2794086469950022,
-        "V12": 0.27926739554201374,
-        "log_amount": 0.2595729282577285,
-        "V3": 0.2515583769340598,
-        "V17": 0.22328666736050193,
-        "V24": 0.21827951450770694
+        "V4": 0.53691096,
+        "V14": 0.47878616,
+        "V8": 0.37715291,
+        "V11": 0.29153017,
+        "V22": 0.27940865,
+        "V12": 0.2792674,
+        "log_amount": 0.25957293,
+        "V3": 0.25155838,
+        "V17": 0.22328667,
+        "V24": 0.21827951
       }
     },
     "periods": [

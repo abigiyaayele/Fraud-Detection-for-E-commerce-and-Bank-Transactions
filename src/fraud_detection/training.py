@@ -283,6 +283,15 @@ def _periods(parts: Parts, column: str) -> list[dict[str, Any]]:
     ]
 
 
+def _rounded(value: Any) -> Any:
+    """Drop the last digits, which change between runs, so that reports can be compared."""
+    if isinstance(value, dict):
+        return {key: _rounded(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_rounded(item) for item in value]
+    return float(f"{value:.8g}") if isinstance(value, float) else value
+
+
 def save_json(result: dict[str, Any], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=2, default=float) + "\n")
+    path.write_text(json.dumps(_rounded(result), indent=2) + "\n")
