@@ -1,0 +1,605 @@
+{
+  "ecommerce": {
+    "months": [
+      {
+        "month": "2015-01",
+        "purchases": 10097,
+        "fraud": 7723,
+        "fraud_blocked_by_rules": 7602
+      },
+      {
+        "month": "2015-02",
+        "purchases": 6449,
+        "fraud": 291,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-03",
+        "purchases": 12090,
+        "fraud": 545,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-04",
+        "purchases": 16551,
+        "fraud": 740,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-05",
+        "purchases": 19364,
+        "fraud": 921,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-06",
+        "purchases": 18908,
+        "fraud": 842,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-07",
+        "purchases": 19507,
+        "fraud": 900,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-08",
+        "purchases": 18662,
+        "fraud": 833,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-09",
+        "purchases": 14347,
+        "fraud": 663,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-10",
+        "purchases": 9815,
+        "fraud": 442,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-11",
+        "purchases": 4743,
+        "fraud": 216,
+        "fraud_blocked_by_rules": 0
+      },
+      {
+        "month": "2015-12",
+        "purchases": 579,
+        "fraud": 35,
+        "fraud_blocked_by_rules": 0
+      }
+    ],
+    "rules": [
+      {
+        "rule": "bought_too_soon_after_signup",
+        "blocked": 7600,
+        "fraud": 7600,
+        "blocked_since_february": 0
+      },
+      {
+        "rule": "device_used_too_often",
+        "blocked": 5333,
+        "fraud": 5326,
+        "blocked_since_february": 0
+      },
+      {
+        "rule": "either_rule",
+        "blocked": 7609,
+        "fraud": 7602,
+        "blocked_since_february": 0
+      }
+    ],
+    "first_version": [
+      {
+        "test": "Random rows (first version)",
+        "precision": 1.0,
+        "recall": 0.53381295,
+        "alerts": 1484,
+        "alerts_explained_by_signup_rule": 1484
+      },
+      {
+        "test": "Later purchases",
+        "precision": 0.0,
+        "recall": 0.0,
+        "alerts": 1,
+        "alerts_explained_by_signup_rule": 0
+      }
+    ],
+    "models": [
+      {
+        "model": "Logistic regression",
+        "average_precision": 0.12342397,
+        "roc_auc": 0.61632092,
+        "settings": {}
+      },
+      {
+        "model": "LightGBM (weighted)",
+        "average_precision": 0.12325206,
+        "roc_auc": 0.61727299,
+        "settings": {
+          "model__reg_lambda": 0,
+          "model__num_leaves": 7,
+          "model__n_estimators": 200,
+          "model__min_child_samples": 20,
+          "model__learning_rate": 0.02
+        }
+      },
+      {
+        "model": "LightGBM",
+        "average_precision": 0.12255146,
+        "roc_auc": 0.62016473,
+        "settings": {
+          "model__reg_lambda": 0,
+          "model__num_leaves": 7,
+          "model__n_estimators": 200,
+          "model__min_child_samples": 20,
+          "model__learning_rate": 0.02
+        }
+      },
+      {
+        "model": "Random forest",
+        "average_precision": 0.12123168,
+        "roc_auc": 0.60253498,
+        "settings": {}
+      },
+      {
+        "model": "Logistic regression (weighted)",
+        "average_precision": 0.12065221,
+        "roc_auc": 0.61720311,
+        "settings": {}
+      },
+      {
+        "model": "Random forest (weighted)",
+        "average_precision": 0.11906054,
+        "roc_auc": 0.60364755,
+        "settings": {}
+      }
+    ],
+    "feature_groups": [
+      {
+        "features": "Purchase details only",
+        "average_precision": 0.050741863,
+        "roc_auc": 0.52475152
+      },
+      {
+        "features": "+ device and IP history (used)",
+        "average_precision": 0.12342397,
+        "roc_auc": 0.61632092
+      },
+      {
+        "features": "+ country from IP address",
+        "average_precision": 0.12024622,
+        "roc_auc": 0.61574898
+      },
+      {
+        "features": "+ age and sex",
+        "average_precision": 0.12289362,
+        "roc_auc": 0.61250191
+      }
+    ],
+    "device_seen_before": {
+      "validation_average_precision": 0.091260802,
+      "test_average_precision": 0.10871865,
+      "test_alerts": {
+        "payments": 29484,
+        "fraud": 1356,
+        "alerts": 2000,
+        "caught": 461,
+        "precision": 0.2305,
+        "recall": 0.3399705,
+        "loss_without_checks": 70501.0,
+        "total_cost": 56562.0,
+        "saving": 13939.0
+      }
+    },
+    "chosen": "Logistic regression",
+    "test": {
+      "scores": {
+        "average_precision": 0.14509746,
+        "roc_auc": 0.64293579,
+        "average_precision_95": [
+          0.13041072,
+          0.16465095
+        ],
+        "fraud_rate": 0.045991046,
+        "brier": 0.041360807,
+        "brier_constant": 0.04387587,
+        "predicted_fraud_rate": 0.048126087
+      },
+      "alerts": {
+        "payments": 29484,
+        "fraud": 1356,
+        "alerts": 1973,
+        "caught": 453,
+        "precision": 0.22959959,
+        "recall": 0.3340708,
+        "loss_without_checks": 70501.0,
+        "total_cost": 56754.0,
+        "saving": 13747.0
+      },
+      "by_review_cost": [
+        {
+          "review_cost": 1.0,
+          "payments": 29484,
+          "fraud": 1356,
+          "alerts": 27213,
+          "caught": 1276,
+          "precision": 0.046889354,
+          "recall": 0.94100295,
+          "loss_without_checks": 70501.0,
+          "total_cost": 29383.0,
+          "saving": 41118.0,
+          "saving_if_all_reviewed": 41017.0
+        },
+        {
+          "review_cost": 2.0,
+          "payments": 29484,
+          "fraud": 1356,
+          "alerts": 12391,
+          "caught": 799,
+          "precision": 0.064482286,
+          "recall": 0.58923304,
+          "loss_without_checks": 70501.0,
+          "total_cost": 47582.0,
+          "saving": 22919.0,
+          "saving_if_all_reviewed": 11533.0
+        },
+        {
+          "review_cost": 5.0,
+          "payments": 29484,
+          "fraud": 1356,
+          "alerts": 1973,
+          "caught": 453,
+          "precision": 0.22959959,
+          "recall": 0.3340708,
+          "loss_without_checks": 70501.0,
+          "total_cost": 56754.0,
+          "saving": 13747.0,
+          "saving_if_all_reviewed": -76919.0
+        },
+        {
+          "review_cost": 10.0,
+          "payments": 29484,
+          "fraud": 1356,
+          "alerts": 1137,
+          "caught": 267,
+          "precision": 0.2348285,
+          "recall": 0.19690265,
+          "loss_without_checks": 70501.0,
+          "total_cost": 65042.0,
+          "saving": 5459.0,
+          "saving_if_all_reviewed": -224339.0
+        },
+        {
+          "review_cost": 20.0,
+          "payments": 29484,
+          "fraud": 1356,
+          "alerts": 93,
+          "caught": 24,
+          "precision": 0.25806452,
+          "recall": 0.017699115,
+          "loss_without_checks": 70501.0,
+          "total_cost": 70182.0,
+          "saving": 319.0,
+          "saving_if_all_reviewed": -519179.0
+        }
+      ],
+      "calibration": [
+        {
+          "payments": 5897,
+          "predicted": 0.032066591,
+          "actual": 0.032219773
+        },
+        {
+          "payments": 5897,
+          "predicted": 0.033628685,
+          "actual": 0.033406817
+        },
+        {
+          "payments": 5897,
+          "predicted": 0.034814496,
+          "actual": 0.031032729
+        },
+        {
+          "payments": 5897,
+          "predicted": 0.03763126,
+          "actual": 0.034085128
+        },
+        {
+          "payments": 5896,
+          "predicted": 0.10249862,
+          "actual": 0.09921981
+        }
+      ],
+      "importance": {
+        "device_seen_before": 0.19250002,
+        "source_SEO": 0.049434466,
+        "source_Direct": 0.046539211,
+        "source_Ads": 0.030228918,
+        "purchase_weekday": 0.026410325,
+        "device_earlier_purchases": 0.016378069,
+        "ip_earlier_purchases": 0.010830404,
+        "browser_Safari": 0.0094614647,
+        "browser_FireFox": 0.0080196748,
+        "browser_IE": 0.0079522008
+      }
+    },
+    "groups": [
+      {
+        "group": "F",
+        "payments": 12302,
+        "fraud_rate": 0.046252642,
+        "alert_rate": 0.069175744,
+        "genuine_customers_flagged": 0.056422057,
+        "fraud_caught": 0.33216169
+      },
+      {
+        "group": "M",
+        "payments": 17182,
+        "fraud_rate": 0.045803748,
+        "alert_rate": 0.065300896,
+        "genuine_customers_flagged": 0.052333028,
+        "fraud_caught": 0.33545108
+      },
+      {
+        "group": "18-29",
+        "payments": 10933,
+        "fraud_rate": 0.04673923,
+        "alert_rate": 0.064666606,
+        "genuine_customers_flagged": 0.052677029,
+        "fraud_caught": 0.30919765
+      },
+      {
+        "group": "30-44",
+        "payments": 15485,
+        "fraud_rate": 0.046367452,
+        "alert_rate": 0.06761382,
+        "genuine_customers_flagged": 0.053700819,
+        "fraud_caught": 0.35376045
+      },
+      {
+        "group": "45+",
+        "payments": 3066,
+        "fraud_rate": 0.041422048,
+        "alert_rate": 0.071428571,
+        "genuine_customers_flagged": 0.060564818,
+        "fraud_caught": 0.32283465
+      }
+    ],
+    "periods": [
+      {
+        "period": "train",
+        "from": "2015-01-01 15:26:23",
+        "to": "2015-06-30 23:59:29",
+        "payments": 75850,
+        "fraud": 3460
+      },
+      {
+        "period": "validation",
+        "from": "2015-07-01 00:00:31",
+        "to": "2015-08-31 23:57:11",
+        "payments": 38169,
+        "fraud": 1733
+      },
+      {
+        "period": "test",
+        "from": "2015-09-01 00:02:07",
+        "to": "2015-12-16 02:56:05",
+        "payments": 29484,
+        "fraud": 1356
+      }
+    ]
+  },
+  "bank": {
+    "models": [
+      {
+        "model": "LightGBM (weighted)",
+        "average_precision": 0.77988118,
+        "roc_auc": 0.95307278,
+        "settings": {
+          "model__reg_lambda": 0,
+          "model__num_leaves": 31,
+          "model__n_estimators": 400,
+          "model__min_child_samples": 300,
+          "model__learning_rate": 0.05
+        }
+      },
+      {
+        "model": "Random forest (weighted)",
+        "average_precision": 0.75930349,
+        "roc_auc": 0.97037276,
+        "settings": {}
+      },
+      {
+        "model": "Random forest",
+        "average_precision": 0.75294986,
+        "roc_auc": 0.95916398,
+        "settings": {}
+      },
+      {
+        "model": "Logistic regression (weighted)",
+        "average_precision": 0.75185238,
+        "roc_auc": 0.9691336,
+        "settings": {}
+      },
+      {
+        "model": "LightGBM",
+        "average_precision": 0.74766265,
+        "roc_auc": 0.91100812,
+        "settings": {
+          "model__reg_lambda": 0,
+          "model__num_leaves": 31,
+          "model__n_estimators": 400,
+          "model__min_child_samples": 300,
+          "model__learning_rate": 0.05
+        }
+      },
+      {
+        "model": "Logistic regression",
+        "average_precision": 0.63264394,
+        "roc_auc": 0.9696656,
+        "settings": {}
+      }
+    ],
+    "chosen": "LightGBM (weighted)",
+    "test": {
+      "scores": {
+        "average_precision": 0.79677091,
+        "roc_auc": 0.93986711,
+        "average_precision_95": [
+          0.70400496,
+          0.87906717
+        ],
+        "fraud_rate": 0.0013040567,
+        "brier": 0.00042762374,
+        "brier_constant": 0.0013023561,
+        "predicted_fraud_rate": 0.0012528692
+      },
+      "alerts": {
+        "payments": 56746,
+        "fraud": 74,
+        "alerts": 83,
+        "caught": 56,
+        "precision": 0.6746988,
+        "recall": 0.75675676,
+        "loss_without_checks": 8837.67,
+        "total_cost": 3090.91,
+        "saving": 5746.76
+      },
+      "by_review_cost": [
+        {
+          "review_cost": 1.0,
+          "payments": 56746,
+          "fraud": 74,
+          "alerts": 176,
+          "caught": 58,
+          "precision": 0.32954545,
+          "recall": 0.78378378,
+          "loss_without_checks": 8837.67,
+          "total_cost": 2182.71,
+          "saving": 6654.96,
+          "saving_if_all_reviewed": -47908.33
+        },
+        {
+          "review_cost": 2.0,
+          "payments": 56746,
+          "fraud": 74,
+          "alerts": 115,
+          "caught": 58,
+          "precision": 0.50434783,
+          "recall": 0.78378378,
+          "loss_without_checks": 8837.67,
+          "total_cost": 2236.71,
+          "saving": 6600.96,
+          "saving_if_all_reviewed": -104654.33
+        },
+        {
+          "review_cost": 5.0,
+          "payments": 56746,
+          "fraud": 74,
+          "alerts": 83,
+          "caught": 56,
+          "precision": 0.6746988,
+          "recall": 0.75675676,
+          "loss_without_checks": 8837.67,
+          "total_cost": 3090.91,
+          "saving": 5746.76,
+          "saving_if_all_reviewed": -274892.33
+        },
+        {
+          "review_cost": 10.0,
+          "payments": 56746,
+          "fraud": 74,
+          "alerts": 69,
+          "caught": 53,
+          "precision": 0.76811594,
+          "recall": 0.71621622,
+          "loss_without_checks": 8837.67,
+          "total_cost": 3649.93,
+          "saving": 5187.74,
+          "saving_if_all_reviewed": -558622.33
+        },
+        {
+          "review_cost": 20.0,
+          "payments": 56746,
+          "fraud": 74,
+          "alerts": 27,
+          "caught": 22,
+          "precision": 0.81481481,
+          "recall": 0.2972973,
+          "loss_without_checks": 8837.67,
+          "total_cost": 4008.25,
+          "saving": 4829.42,
+          "saving_if_all_reviewed": -1126082.3
+        }
+      ],
+      "calibration": [
+        {
+          "payments": 11350,
+          "predicted": 0.00017572971,
+          "actual": 0.0
+        },
+        {
+          "payments": 11349,
+          "predicted": 0.00017572971,
+          "actual": 0.00017622698
+        },
+        {
+          "payments": 11349,
+          "predicted": 0.00017572971,
+          "actual": 0.00026434047
+        },
+        {
+          "payments": 11349,
+          "predicted": 0.00017572971,
+          "actual": 0.00017622698
+        },
+        {
+          "payments": 11349,
+          "predicted": 0.0055615222,
+          "actual": 0.0059036038
+        }
+      ],
+      "importance": {
+        "V4": 0.53691096,
+        "V14": 0.47878616,
+        "V8": 0.37715291,
+        "V11": 0.29153017,
+        "V22": 0.27940865,
+        "V12": 0.2792674,
+        "log_amount": 0.25957293,
+        "V3": 0.25155838,
+        "V17": 0.22328667,
+        "V24": 0.21827951
+      }
+    },
+    "periods": [
+      {
+        "period": "train",
+        "from": "0.0",
+        "to": "120392.0",
+        "payments": 170235,
+        "fraud": 342
+      },
+      {
+        "period": "validation",
+        "from": "120393.0",
+        "to": "145233.0",
+        "payments": 56745,
+        "fraud": 57
+      },
+      {
+        "period": "test",
+        "from": "145234.0",
+        "to": "172792.0",
+        "payments": 56746,
+        "fraud": 74
+      }
+    ]
+  }
+}

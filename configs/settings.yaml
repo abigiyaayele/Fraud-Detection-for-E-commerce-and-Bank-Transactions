@@ -1,0 +1,24 @@
+# Business assumptions. None of these costs comes from the data: replace them with real ones.
+costs:
+  review_cost: 5.0        # staff cost of checking one payment
+  fixed_fraud_loss: 15.0  # chargeback fee and handling, added to the amount lost
+  review_cost_grid: [1, 2, 5, 10, 20]
+
+# Hard rules for scripted attacks. They act before the model.
+rules:
+  min_seconds_since_signup: 60  # block a purchase made sooner than this after signup
+  max_device_purchases_24h: 3   # block when a device already made this many in 24 hours
+
+# Payments before `validation_start` train the models, those before `test_start` choose
+# between them, and the rest are used once for the final result.
+ecommerce:
+  validation_start: "2015-07-01"
+  test_start: "2015-09-01"
+bank:  # share of payments, in time order
+  validation_start: 0.6
+  test_start: 0.8
+
+training:
+  seed: 42
+  tuning_folds: 3
+  bootstrap_samples: 500
