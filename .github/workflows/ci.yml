@@ -17,3 +17,15 @@ jobs:
       - run: make setup
       - run: make lint
       - run: make test
+
+  real-data:
+    # The whole workflow on the real files, ending with a scored payment.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 900 api
+      - run: >
+          curl --fail --silent --show-error localhost:8000/score/ecommerce
+          --json @examples/purchase.json
+      - if: always()
+        run: docker compose logs
