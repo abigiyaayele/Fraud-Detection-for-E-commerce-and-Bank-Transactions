@@ -1,206 +1,197 @@
-# Fraud Detection for E-commerce and Bank Transactions
+# Fraud detection for e-commerce and bank payments
 
-## Project Summary
-This project aims to improve the detection of fraud cases in e-commerce transactions and bank credit transactions using advanced machine learning models. By leveraging detailed data analysis, feature engineering, and geolocation analysis, we aim to create robust fraud detection models that can be deployed for real-time monitoring and reporting. This initiative will enhance transaction security, prevent financial losses, and build trust with customers and financial institutions.
+This project scores payments for fraud risk and decides which ones to approve, review or block. It covers two public datasets: 151,112 online purchases and 284,807 bank card payments.
 
-## Table of Contents
-- [Overview](#Overview)
-- [Introduction](#Introduction)
-- [Objectives](#Objectives)
-- [Project Structure](#project-structure)
-- [Technologies Used](#technologies-used)
-- [Setup and Installation](#setup-and-installation)
-- [Data Analysis and Preprocessing](#Data-Analysis-and-Preprocessing)
-- [Model Building and Training](#Model-Building-and-Training)
-- [Model Explainability](#Model-Explainability)
-- [Model Deployment and API Development](#Model-Deployment-and-API-Development)
-- [Learning Outcomes](#Learning-Outcomes)
-- [References](#references)
-  
-## Overview
-Adey Innovations Inc., a leading company in the financial technology sector, is committed to providing cutting-edge solutions for e-commerce and banking. This project focuses on developing and deploying machine learning models to detect fraudulent activities in transaction data. The models will be trained on two datasets: one containing e-commerce transactions and another containing bank credit transactions. The project also involves deploying these models using Flask and Docker to enable real-time fraud detection.
+The first version reported 100% precision on e-commerce fraud. This version shows why that result was misleading, and replaces it with tests on later payments.
 
-## Introduction
-Fraud detection is critical for ensuring the security and integrity of financial transactions. E-commerce and banking sectors are particularly vulnerable to fraudulent activities, which can lead to significant financial losses and damage to customer trust. By developing sophisticated fraud detection systems, Adey Innovations Inc. aims to enhance the security of transactions and provide reliable protection against fraud.
+## Main findings
 
-## Objectives
-- **Data Analysis and Preprocessing**: Analyze and preprocess transaction data to prepare it for model training.
-- **Feature Engineering**: Create and engineer features that help in identifying fraud patterns.
-- **Model Building and Training**: Build and train various machine learning models to detect fraud.
-- **Model Evaluation**: Evaluate the performance of the models and make necessary improvements.
-- **Model Explainability**: Use SHAP and LIME to interpret and explain the models' predictions.
-- **Model Deployment**: Deploy the models for real-time fraud detection using Flask and Docker.
-- **API Development**: Create REST APIs to serve the models and enable real-time prediction serving.
+| | E-commerce | Bank cards |
+| --- | ---: | ---: |
+| Payments in the final test | 29,484 | 56,746 |
+| Fraud rate in the test | 4.6% | 0.13% |
+| Average precision (95% range) | 0.145 (0.130 to 0.165) | 0.797 (0.704 to 0.879) |
+| Average precision of random guessing | 0.046 | 0.001 |
+| Alerts that are fraud | 23.0% | 67.5% |
+| Fraud caught | 33.4% | 75.7% |
 
-## Project Structure
-```plaintext
-```plaintext
-Fradu-Detection-for e-commerce and bank detection/
-├── data/
-│   ├──creditcard.csv
-│   ├── fraud_data.csv..
-├── noootebooks/
-│     ├── eda.ipynb
-│     ├── model.ipynb
-│     ├── ...
-├── requirements.txt
-└── scrpits/
-│    └── eda.py
-│    └── model.py
-│
-├── test/
-├──   ├── model_test.py
-│     ├── unittest.py
-│               
-├── readme.md
+Alert figures assume that one review costs 5 and each fraud costs its amount plus 15. Full results are in [reports/results.md](reports/results.md).
+
+1. **Half of the e-commerce fraud is one scripted attack.** From 1 to 13 January 2015, 7,600 purchases were made exactly one second after signup, and all were fraud. Two simple rules block them.
+2. **The first version only learned that attack.** Tested on random rows, a model gets 100% precision and 53% recall. Trained on January to June and tested on September to December, the same model catches nothing.
+3. **After January, one signal matters: whether the device was used before.** About 23% of purchases from a reused device are fraud, against 3 to 4% from a new one. Country, age and sex added nothing.
+4. **On e-commerce, the model does not beat a simple rule.** Reviewing every reused device caught 461 frauds with 2,000 alerts. The model caught 453 with 1,973.
+5. **On bank cards, the model is useful.** It caught 56 of 74 frauds with 83 alerts among 56,746 payments.
+
+![Fraud by month](reports/figures/fraud_by_month.png)
+
+## Business problem
+
+A shop or bank cannot check every payment by hand. Missing fraud costs money, but every false alarm costs staff time and annoys a genuine customer.
+
+- **Users:** fraud analysts who review alerts, and the payment system that asks for a decision.
+- **Objective:** send a payment to review only when the expected loss is greater than the cost of checking it.
+- **Measures:** share of alerts that are fraud, share of fraud caught, and net saving. Accuracy is not used, because approving everything would be 99.8% accurate on bank cards.
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Download and check files] --> B[Validate and sort by time]
+    B --> C[Features from earlier payments only]
+    C --> D[Hard rules for scripted attacks]
+    D --> E[Compare six models on later payments]
+    E --> F[Calibrate and test once]
+    F --> G[Report and saved models]
+    G --> H[Scoring API]
+    I[(Purchase history)] --> H
+    H --> I
 ```
-## Technologies Used 
 
-#### Programming Languages and Libraries
-1. **Python**
-   - **Pandas**: For data manipulation and analysis.
-   - **NumPy**: For numerical operations.
-   - **Matplotlib** and **Seaborn**: For data visualization.
-   - **Scikit-learn**: For machine learning model building and evaluation.
-   - **XGBoost / LightGBM**: For gradient boosting models.
-   - **TensorFlow** and **Keras**: For deep learning models (MLP, CNN, RNN, LSTM).
+- **Time order.** Models train on the earliest payments, are compared on later ones, and the winner is tested on the last ones. Settings are tuned inside the training period.
+- **No information from the future.** Device history counts only strictly earlier purchases. A test checks that adding later purchases never changes earlier features.
+- **Class imbalance.** Each model is tried with and without extra weight on fraud, then calibrated so that its scores behave like probabilities.
+- **Alert level.** Review when `probability x (amount + fixed loss) > review cost`. The costs are in [configs/settings.yaml](configs/settings.yaml).
+- **Reasons.** Every model score comes with the three features that moved it most, using SHAP for tree models and exact contributions for logistic regression.
 
-#### Data Processing and Analysis
-1. **Jupyter Notebook**: For interactive data analysis and visualization.
-#### Machine Learning and Model Explainability
-1. **MLflow**: For experiment tracking, logging parameters, metrics, and versioning models.
-2. **SHAP (SHapley Additive exPlanations)**: For model interpretation and understanding feature importance.
-3. **LIME (Local Interpretable Model-agnostic Explanations)**: For explaining individual predictions.
+### Model comparison
 
-#### Web Development and API
-1. **Flask**: For building and deploying the web API.
-2. **Flask-RESTful**: For creating REST APIs.
+Average precision on the validation period:
 
-#### Containerization
-1. **Docker**
-   - **Dockerfile**: For defining the container environment.
-   - **Docker Compose**: For managing multi-container Docker applications.
+| Model | E-commerce | Bank cards |
+| --- | ---: | ---: |
+| Logistic regression | **0.123** | 0.633 |
+| Logistic regression (weighted) | 0.121 | 0.752 |
+| Random forest | 0.121 | 0.753 |
+| Random forest (weighted) | 0.119 | 0.759 |
+| LightGBM | 0.123 | 0.748 |
+| LightGBM (weighted) | 0.123 | **0.780** |
 
-#### Monitoring and Logging
-1. **Prometheus / Grafana**: For monitoring model performance and system metrics.
-2. **Logstash / Kibana**: For logging and visualizing logs.
+The e-commerce models are practically tied. The bank validation period has only 57 frauds, so those differences are uncertain too.
 
-#### Development Tools
-1. **VS Code / PyCharm**: For code development and debugging.
-2. **Postman**: For testing APIs.
+![Precision and recall](reports/figures/precision_recall.png)
 
-#### Additional Libraries and Tools
-1. **ipaddress**: For IP address manipulation.
-2. **geopy**: For geolocation analysis.
-3. **requests**: For making HTTP requests (useful for API testing).
+The marked points use the cost rule, which also considers the amount, so they need not sit exactly on the curve.
 
-## Setup and Installation
+## Run it
 
-1. **Clone the repository:**
-    ```sh
-    git clone https://github.com/your-username/your-repo-name.git
-    cd your-repo-name
-    ```
+You need [uv](https://docs.astral.sh/uv/) and `make`. uv installs Python if needed.
 
-2. **Install dependencies:**
-    ```sh
-    pip install -r requirements.txt
-    ```
+```bash
+make setup      # install the pinned dependencies
+make pipeline   # download 170 MB of data, train, write reports/ (about 3 minutes on 4 cores)
+make serve      # start the API on http://127.0.0.1:8000
+```
 
-###  - Data Analysis and Preprocessing
-1. **Handle Missing Values**
-   - Impute or drop missing values.
-2. **Data Cleaning**
-   - Remove duplicates.
-   - Correct data types.
-3. **Exploratory Data Analysis (EDA)**
-   - Univariate analysis.
-   - Bivariate analysis.
-4. **Merge Datasets for Geolocation Analysis**
-   - Convert IP addresses to integer format.
-   - Merge `Fraud_Data.csv` with `IpAddress_to_Country.csv`.
-5. **Feature Engineering**
-   - Transaction frequency and velocity for `Fraud_Data.csv`.
-   - Time-based features for `Fraud_Data.csv` (e.g., hour_of_day, day_of_week).
-6. **Normalization and Scaling**
-7. **Encode Categorical Features**
+Or with Docker, which does all three steps:
 
-### - Model Building and Training
-1. **Data Preparation**
-   - Feature and target separation [‘Class’ (creditcard), ‘class’ (Fraud_Data)].
-   - Train-Test Split.
-2. **Model Selection**
-   - Compare performance of various models: Logistic Regression, Decision Tree, Random Forest, Gradient Boosting, MLP, CNN, RNN, LSTM.
-3. **Model Training and Evaluation**
-   - Training models for both credit card and fraud-data datasets.
-4. **MLOps Steps**
-   - Versioning and Experiment Tracking using tools like MLflow.
+```bash
+docker compose up --build
+```
 
-###  - Model Explainability
-1. **Using SHAP for Explainability**
-   - Install SHAP: `pip install shap`.
-   - Generate SHAP plots (Summary Plot, Force Plot, Dependence Plot).
-2. **Using LIME for Explainability**
-   - Install LIME: `pip install lime`.
-   - Generate LIME plots (Feature Importance Plot).
+### Score a payment
 
-### - Model Deployment and API Development
-1. **Setting Up the Flask API**
-   - Create the Flask application.
-   - Define API endpoints.
-   - Test the API.
-2. **Dockerizing the Flask Application**
-   - Create a Dockerfile.
-     ```Dockerfile
-     # Use an official Python runtime as a parent image
-     FROM python:3.8-slim
+Interactive documentation is at `/docs`. With the API running:
 
-     # Set the working directory in the container
-     WORKDIR /app
+```bash
+curl localhost:8000/score/ecommerce --json @examples/purchase.json
+```
 
-     # Copy the current directory contents into the container at /app
-     COPY . .
+```json
+{
+  "decision": "review",
+  "fraud_probability": 0.1627710552067116,
+  "expected_loss": 10.25457647802283,
+  "rules_broken": [],
+  "reasons": [
+    {"feature": "device_seen_before", "effect": "raises risk", "size": 1.957},
+    {"feature": "days_since_device_seen", "effect": "lowers risk", "size": 0.333},
+    {"feature": "device_earlier_purchases", "effect": "lowers risk", "size": 0.079}
+  ]
+}
+```
 
-     # Install any needed packages specified in requirements.txt
-     RUN pip install -
+The device in this example was used in 2015, so the purchase goes to review.
 
-## Learning Outcomes
-### Skills
-- Deploying machine learning models using Flask
-- Containerizing applications using Docker
-- Creating REST APIs for machine learning models
-- Testing and validating APIs
-- Developing end-to-end deployment pipelines
-- Implementing scalable and portable machine-learning solutions
+```bash
+curl localhost:8000/score/bank --json @examples/card_payment.json
+```
 
-### Knowledge
-- Principles of model deployment and serving
-- Best practices for creating REST APIs
-- Understanding of containerization and its benefits
-- Techniques for real-time prediction serving
-- Security considerations in API development
-- Methods for monitoring and maintaining deployed models
-- 
-## References
+```json
+{
+  "decision": "review",
+  "fraud_probability": 0.9956752062715899,
+  "expected_loss": 16.110024837474324,
+  "rules_broken": [],
+  "reasons": [
+    {"feature": "V14", "effect": "raises risk", "size": 9.178},
+    {"feature": "V10", "effect": "raises risk", "size": 4.553},
+    {"feature": "V4", "effect": "raises risk", "size": 4.245}
+  ]
+}
+```
 
-#### Fraud Detection
-https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
-https://www.kaggle.com/c/ieee-fraud-detection/code
-https://www.kaggle.com/datasets/vbinh002/fraud-ecommerce/code
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /score/ecommerce` | Score a purchase and remember its device and address |
+| `POST /score/bank` | Score a card payment |
+| `GET /health` | Loaded models and size of the purchase history |
 
-#### Modeling 
-https://www.analyticsvidhya.com/blog/2021/08/conceptual-understanding-of-logistic-regression-for-data-science-beginners/
-https://www.analyticsvidhya.com/blog/2021/08/decision-tree-algorithm/
-https://www.analyticsvidhya.com/blog/2021/06/understanding-random-forest/
-https://www.analyticsvidhya.com/blog/2022/03/a-brief-overview-of-recurrent-neural-networks-rnn/
-https://www.analyticsvidhya.com/blog/2021/03/introduction-to-long-short-term-memory-lstm/
+## Tests
 
-#### Model Explainability
-https://www.larksuite.com/en_us/topics/ai-glossary/model-explainability-in-ai
-https://www.datacamp.com/tutorial/explainable-ai-understanding-and-trusting-machine-learning-models
+```bash
+make lint   # Ruff and mypy
+make test   # 39 tests with coverage
+```
 
-#### Flask
-https://flask.palletsprojects.com/en/3.0.x/
-https://www.geeksforgeeks.org/flask-tutorial/
+The tests use small invented datasets, so they need no download. They cover file checks, invalid data, features, rules, costs, calibration, explanations, a complete training run and the API. One test checks that the API computes the same history as training. GitHub Actions also runs the whole workflow on the real data in Docker.
 
-## Author: Abigiya Ayele.
+## Project structure
+
+```text
+configs/settings.yaml   costs, rules and test periods
+src/fraud_detection/
+  data.py               download, validation and country lookup
+  features.py           history features and hard rules
+  models.py             candidates, tuning, calibration and explanations
+  evaluation.py         metrics and costs
+  training.py           comparison, final test and saved models
+  report.py             results.md and charts
+  store.py              purchase history in SQLite
+  scoring.py, api.py    decisions and HTTP API
+tests/                  automated tests
+reports/                generated results and charts
+archive/                first version of the notebooks
+```
+
+## Technology choices
+
+- **scikit-learn and LightGBM** suit tables of this size. The neural networks in the first version treated unrelated columns as a sequence, so they were dropped.
+- **FastAPI** replaces an unfinished Flask file and checks every request.
+- **SQLite** keeps device history without another server. Several API servers would need a shared database such as PostgreSQL.
+- **One results file in Git** replaces MLflow, because there are only two experiments to compare.
+
+## Recommendations
+
+- Block purchases made within a minute of signup, and devices that already made three purchases in 24 hours.
+- On e-commerce, start with the reused-device rule. Collect better signals, such as failed payments, delivery address and confirmed fraud on the account, before investing in a more complex model.
+- On bank cards, use the model to rank payments for review, and set the alert level from real review costs.
+
+## Limitations
+
+- **Costs are assumptions**, and savings assume that a review always stops the fraud. The report shows five review costs.
+- **The e-commerce data looks simulated.** Its source does not say how it was made, but time from signup to purchase is spread evenly over 120 days and fraud barely differs between browsers.
+- **Both datasets are old.** They are from 2013 and 2015, and the bank data covers only two days.
+- **The bank features are anonymous.** `V1` to `V28` can rank risk, but they cannot tell an analyst what went wrong. They were also prepared by the publisher using the whole file, which this project cannot undo.
+- **The final e-commerce period was not untouched.** Feature ideas were tried on it once during exploration, before the validation comparison was written.
+- **Small frauds are often approved** because reviewing them costs more than they lose. Fraudsters also test stolen cards with small payments, which this rule does not consider.
+- **Group check:** 5.6% of genuine women and 5.2% of genuine men are flagged, and 5.3% to 6.1% across age groups. Neither sex nor age is used, but larger differences could appear on other data.
+- **The API has no login or rate limit.** Put it behind a gateway before any real use.
+
+## Data
+
+See [data/README.md](data/README.md) for sources. The data is downloaded, not committed.
+
+## Author
+
+Abigiya Ayele
